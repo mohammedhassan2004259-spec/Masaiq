@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>ماسة للتطوير العقاري</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&family=Tajawal:wght@400;500&display=swap">
+<style>
+:root{--ob:#06070C;--deep:#0D1020;--pl:#EEF1F7;--cy:#7FE3FF;--vi:#8B7BFF;--go:#E8C48A;--mu:#9AA4BD;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--ob);color:var(--pl);font-family:"Cairo","Tajawal",system-ui,sans-serif}
+.stage{position:relative;height:100vh;height:100svh;min-height:560px;width:100%;max-width:960px;margin:0 auto;overflow:hidden;background:var(--ob)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.o1{width:70%;aspect-ratio:1;background:#3A55D6;top:-15%;inset-inline-start:-20%;animation:dr1 14s ease-in-out infinite alternate}
+.o2{width:60%;aspect-ratio:1;background:#6B3FE0;bottom:-15%;inset-inline-end:-20%;animation:dr2 16s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate(30%,25%)}}
+@keyframes dr2{to{transform:translate(-30%,-20%)}}
+.grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 40%,rgba(0,0,0,.75));pointer-events:none;z-index:6}
+.bars{position:absolute;top:12px;inset-inline:18px;display:flex;gap:6px;z-index:9}
+.bars i{flex:1;height:2px;background:rgba(238,241,247,.16);overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 24px 96px;opacity:0;visibility:hidden}
+.scene.on{visibility:visible;opacity:1;z-index:3;animation:enter 1s cubic-bezier(.2,.8,.2,1) both}
+.scene.out{visibility:visible;z-index:2;animation:out .8s ease both}
+@keyframes enter{from{opacity:0;filter:blur(14px);transform:scale(.95)}}
+@keyframes out{to{opacity:0;filter:blur(12px);transform:scale(1.05)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes up{from{transform:translateY(112%)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes fade{from{opacity:0}}
+@keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6)}}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}}
+@keyframes flt{50%{transform:translateY(-10px)}}
+@keyframes sw{from{transform:translateX(-120px)}to{transform:translateX(320px)}}
+@keyframes tx{to{background-position:-200% 0}}
+@keyframes grow{from{transform:scaleX(0)}}
+h1,h2,h3,p{margin:0}
+.on .rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.ln{display:block;overflow:hidden;padding:0 6px}
+.ln span{display:block}
+.on .ln span{animation:up .9s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+/* diamond */
+.dw{animation:flt 6s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(127,227,255,.35))}
+.dsvg{display:block;overflow:visible;width:var(--w,260px);max-width:70vw}
+.dsvg polygon{transform-box:fill-box;transform-origin:center;stroke:rgba(255,255,255,.6);stroke-width:.8}
+.on .dsvg polygon{animation:fly 1s cubic-bezier(.2,.9,.2,1) calc(var(--d)*var(--t,1)) both}
+.dsvg .sh{animation:sw 3.2s ease-in-out 2.6s infinite}
+.dsvg .ln2{fill:none;stroke:rgba(255,255,255,.4);stroke-width:.7}
+.logo{font-weight:900;line-height:1.3;background:linear-gradient(100deg,#9AA4BD 25%,#fff 40%,var(--cy) 50%,var(--vi) 60%,#9AA4BD 75%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tx 5s linear infinite}
+.sub{color:var(--go);font-weight:600}
+/* s1 */
+.s1 .logo{font-size:clamp(84px,26vw,190px);margin-top:10px}
+.s1 .sub{font-size:clamp(22px,6vw,34px)}
+.hr{height:1px;width:min(220px,50%);background:linear-gradient(90deg,transparent,var(--go),transparent);margin:16px auto 0}
+.on .hr{animation:grow 1.2s ease var(--d,0s) both}
+/* s1 intro fx */
+.hero{position:relative;display:flex;justify-content:center}
+.hero .dw{position:relative;z-index:1}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fx>*{position:absolute;left:50%;top:50%}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.open{height:2px;width:0;opacity:0;background:linear-gradient(90deg,transparent,#fff 50%,transparent);box-shadow:0 0 20px var(--cy);transform:translate(-50%,-50%)}
+.on .open{animation:opn 1.5s ease-in both}
+@keyframes opn{0%{width:0;opacity:1}60%{width:100vw;opacity:1}100%{width:100vw;opacity:0}}
+.rays{width:min(900px,170vw);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(127,227,255,.2) 0 3deg,transparent 3deg 13deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 66%);mask-image:radial-gradient(circle,#000 0,transparent 66%);transform:translate(-50%,-50%);opacity:0}
+.on .rays{animation:fin 1.6s ease 2.7s both,spin 40s linear infinite}
+.flash{width:320px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff,rgba(127,227,255,.55) 35%,transparent 70%);opacity:0;transform:translate(-50%,-50%)}
+.on .flash{animation:fl 1.4s ease-out 2.6s both}
+@keyframes fl{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}to{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
+.shock{width:200px;aspect-ratio:1;border-radius:50%;border:2px solid rgba(127,227,255,.75);opacity:0;transform:translate(-50%,-50%)}
+.on .shock{animation:sk 1.8s ease-out var(--d) both}
+@keyframes sk{from{opacity:.9;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(5)}}
+.orbit{width:min(400px,96vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(127,227,255,.4);opacity:0;transform:translate(-50%,-50%) perspective(700px) rotateX(72deg)}
+.orbit:after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px var(--cy)}
+.orbit.b{width:min(320px,80vw);border-color:rgba(139,123,255,.55)}
+.on .orbit{animation:fin 1.2s ease 3.2s both,ob 9s linear infinite}
+.on .orbit.b{animation:fin 1.2s ease 3.4s both,ob 13s linear infinite reverse}
+@keyframes ob{from{transform:translate(-50%,-50%) perspective(700px) rotateX(72deg) rotateZ(0)}to{transform:translate(-50%,-50%) perspective(700px) rotateX(72deg) rotateZ(360deg)}}
+.sp{width:20px;height:20px;margin:-10px 0 0 -10px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0}
+.on .sp{animation:tw 2.6s ease-in-out var(--d) infinite both}
+@keyframes tw{0%,100%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+.pts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pt{position:absolute;bottom:-10px;left:var(--l);width:3px;height:3px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);opacity:0}
+.on .pt{animation:pt var(--s) linear var(--d) infinite both}
+@keyframes pt{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-105vh);opacity:0}}
+.s1.on .dsvg polygon{animation-delay:calc(.8s + var(--d))}
+.s1.on .logo{animation:lgo 1.3s cubic-bezier(.2,.8,.2,1) 3.1s both,tx 5s linear infinite}
+@keyframes lgo{from{opacity:0;filter:blur(24px);transform:scale(1.4)}}
+.subrow{display:flex;align-items:center;gap:14px;margin-top:12px}
+.subrow i{display:block;width:clamp(36px,12vw,90px);height:1px;background:linear-gradient(var(--a),var(--go),transparent);transform-origin:var(--o)}
+.on .subrow i{animation:grow 1s ease 3.8s both}
+/* s2 */
+.s2 h2{font-size:clamp(34px,9.5vw,64px);font-weight:900;line-height:1.4}
+.s2 .dim{color:var(--mu)}
+.bp{width:min(360px,86%);margin-top:14px}
+.bp path{fill:none;stroke:var(--cy);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:0}
+.on .bp path{animation:draw 2.4s ease var(--d) both}
+.gl{fill:url(#gg)}
+.on .gl{animation:fade 1.4s ease 2.8s both}
+.win{fill:url(#wp)}
+.on .win{animation:fade 1.4s ease 3.2s both}
+/* s3 */
+.s3 h2,.s4 h2{font-size:clamp(30px,8vw,48px);font-weight:900;margin-bottom:18px}
+.cards{display:flex;flex-direction:column;gap:14px;width:min(460px,100%)}
+.card{display:flex;align-items:center;gap:18px;text-align:start;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.card svg{flex:none;width:46px;height:46px;fill:none;stroke:var(--cy);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:clamp(24px,6.4vw,32px);font-weight:900}
+.card p{color:var(--mu);font-size:clamp(14px,3.8vw,17px);line-height:1.6}
+.on .card{animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+/* s4 */
+.pans{display:flex;flex-direction:column;gap:12px;width:min(500px,100%)}
+.pn{position:relative;overflow:hidden;border-radius:18px;height:clamp(96px,19vh,150px);padding:16px 22px;display:flex;align-items:flex-end;justify-content:space-between;text-align:start;border:1px solid rgba(255,255,255,.14)}
+.pn h3{font-size:clamp(38px,11vw,64px);font-weight:900;line-height:1.2}
+.pn p{font-size:clamp(13px,3.6vw,16px);color:rgba(238,241,247,.75);max-width:42%}
+.on .pn{animation:wipe 1s cubic-bezier(.7,0,.2,1) var(--d) both}
+.p1{background:radial-gradient(circle at 18% 30%,rgba(232,196,138,.45),transparent 30%),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 24px),linear-gradient(135deg,#243384,#0D1020)}
+.p2{background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 2px,transparent 2px 20px),linear-gradient(135deg,#4A2BB5,#0D1020)}
+.p3{background:repeating-linear-gradient(135deg,rgba(127,227,255,.12) 0 2px,transparent 2px 18px),linear-gradient(135deg,#0F6A8C,#0D1020)}
+/* s5 */
+.s5 .logo{font-size:clamp(76px,22vw,160px);margin-top:6px}
+.s5 .sub{font-size:clamp(22px,6vw,32px)}
+.s5 .tag{margin-top:14px;font-size:clamp(17px,4.8vw,24px);color:var(--pl)}
+.cta{margin-top:26px;background:var(--pl);color:var(--ob);font-weight:900;font-size:clamp(19px,5vw,26px);padding:12px 40px;border-radius:40px;box-shadow:0 0 40px rgba(127,227,255,.35)}
+.cta{border:0;cursor:pointer}
+.contact{position:absolute;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(6,7,12,.85)}
+.contact.open-p{display:flex}
+.box{width:min(420px,100%);text-align:center;background:var(--deep);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:24px 20px}
+.box h2{font-size:30px;margin-bottom:14px}
+.box p{margin:10px 0;font-size:18px;color:var(--mu)}
+.box b{display:block;color:var(--pl)}
+.box button{margin-top:12px}
+/* site */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;justify-content:center;gap:22px;padding:12px;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.12)}
+nav a{color:var(--pl);text-decoration:none;font-weight:600}
+.sec{max-width:640px;margin:0 auto;padding:56px 22px;text-align:center;scroll-margin-top:60px}
+.sec h2{font-size:32px;font-weight:900;margin-bottom:18px;color:var(--go)}
+.sec>p{color:var(--mu);line-height:1.9;font-size:17px}
+.sec .cards{margin:0 auto}
+footer{text-align:center;padding:24px;color:var(--mu);border-top:1px solid rgba(255,255,255,.12)}
+#contact{display:none}
+#contact:target{display:block;position:fixed;inset:0;z-index:20;max-width:none;overflow:auto;background:var(--ob);padding-top:calc(56px + env(safe-area-inset-top,0px))}
+#contact .cards{width:min(460px,100%)}
+.back{display:inline-block;margin-top:24px;color:var(--cy);font-weight:600}
+/* controls */
+.ctl{position:absolute;bottom:20px;inset-inline:0;display:flex;justify-content:center;gap:12px;z-index:9}
+button{font:inherit;font-weight:600;color:var(--pl);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:24px;padding:8px 24px;font-size:16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#BFD0FF"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FE3FF"/><stop offset="1" stop-color="#3A55D6"/></linearGradient>
+<linearGradient id="gC" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8CFFF"/><stop offset="1" stop-color="#6B58E8"/></linearGradient>
+<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A55D6"/><stop offset="1" stop-color="#14194A"/></linearGradient>
+<linearGradient id="gE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFF3FF"/><stop offset=".5" stop-color="#5B73FF"/><stop offset="1" stop-color="#2B2F8F"/></linearGradient>
+<linearGradient id="gF" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B7BFF"/><stop offset="1" stop-color="#1B1457"/></linearGradient>
+<linearGradient id="gSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FE3FF" stop-opacity=".38"/><stop offset="1" stop-color="#8B7BFF" stop-opacity=".05"/></linearGradient>
+<pattern id="wp" width="14" height="16" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="5" height="7" fill="#BFF3FF" opacity=".55"/></pattern>
+<clipPath id="dc"><polygon points="60,20 140,20 180,70 100,170 20,70"/></clipPath>
+</defs></svg>
+
+<div class="stage" id="stage">
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="grain"></div><div class="vig"></div>
+<div class="bars" id="bars"></div>
+
+<section class="scene s1">
+<div class="pts">
+<span class="pt" style="--l:6%;--s:8s;--d:.5s"></span><span class="pt" style="--l:15%;--s:6s;--d:2.2s"></span><span class="pt" style="--l:24%;--s:9s;--d:1s"></span><span class="pt" style="--l:33%;--s:7s;--d:3s"></span><span class="pt" style="--l:42%;--s:8.5s;--d:.2s"></span><span class="pt" style="--l:51%;--s:6.5s;--d:2.6s"></span><span class="pt" style="--l:60%;--s:9s;--d:1.4s"></span><span class="pt" style="--l:69%;--s:7s;--d:3.4s"></span><span class="pt" style="--l:78%;--s:8s;--d:.8s"></span><span class="pt" style="--l:86%;--s:6s;--d:2s"></span><span class="pt" style="--l:93%;--s:9s;--d:1.8s"></span><span class="pt" style="--l:47%;--s:10s;--d:4s"></span>
+</div>
+<div class="hero">
+<div class="fx"><i class="open"></i><i class="rays"></i><i class="orbit"></i><i class="orbit b"></i><i class="flash"></i><i class="shock" style="--d:2.6s"></i><i class="shock" style="--d:2.95s"></i></div>
+<div class="dw"><svg class="dsvg" viewBox="0 0 200 180" style="--w:270px"></svg></div>
+<div class="fx" style="z-index:2"><i class="sp" style="top:14%;left:24%;--d:3.2s"></i><i class="sp" style="top:22%;left:78%;--d:3.9s"></i><i class="sp" style="top:58%;left:12%;--d:4.4s"></i><i class="sp" style="top:70%;left:84%;--d:3.6s"></i><i class="sp" style="top:8%;left:56%;--d:4.9s"></i><i class="sp" style="top:88%;left:46%;--d:5.3s"></i></div>
+</div>
+<h1 class="logo">ماسة</h1>
+<div class="subrow"><i style="--o:left;--a:to right"></i><p class="sub rise" style="--d:3.8s">للتطوير العقاري</p><i style="--o:right;--a:to left"></i></div>
+</section>
+
+<section class="scene s2">
+<h2><span class="ln"><span style="--d:.2s">نرسم المستقبل</span></span><span class="ln dim"><span style="--d:.55s">قبل أن نبنيه</span></span></h2>
+<svg class="bp" viewBox="0 0 300 330" aria-hidden="true">
+<rect class="gl" x="110" y="30" width="80" height="290"/><rect class="gl" x="50" y="150" width="60" height="170"/><rect class="gl" x="190" y="100" width="60" height="220"/>
+<rect class="win" x="110" y="30" width="80" height="290"/><rect class="win" x="50" y="150" width="60" height="170"/><rect class="win" x="190" y="100" width="60" height="220"/>
+<g>
+<path pathLength="1" style="--d:.8s" d="M20 320H280"/>
+<path pathLength="1" style="--d:1s" d="M110 320V30H190V320"/>
+<path pathLength="1" style="--d:1.3s" d="M150 30V6"/>
+<path pathLength="1" style="--d:1.4s" d="M50 320V150H110"/>
+<path pathLength="1" style="--d:1.6s" d="M190 100H250V320"/>
+<path pathLength="1" style="--d:1.9s" d="M110 80H190M110 130H190M110 180H190M110 230H190M110 280H190M130 30V320M170 30V320"/>
+<path pathLength="1" style="--d:2.1s" d="M50 200H110M50 250H110M190 150H250M190 200H250M190 250H250"/>
+</g></svg>
+</section>
+
+<section class="scene s3">
+<h2 class="rise" style="--d:.1s">ما نلتزم به</h2>
+<div class="cards">
+<div class="card" style="--d:.4s"><svg viewBox="0 0 48 48"><path d="M24 5L40 12V24C40 33 33 40 24 43C15 40 8 33 8 24V12Z"/><path d="M17 24L22 29L31 19"/></svg><div><h3>جودة</h3><p>في كل تفصيل، من المواد إلى التنفيذ</p></div></div>
+<div class="card" style="--d:1s"><svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="16"/><path d="M24 14V25L31 29M19 4H29"/></svg><div><h3>التزام</h3><p>تسليم في الوقت الذي وعدنا به</p></div></div>
+<div class="card" style="--d:1.6s"><svg viewBox="0 0 48 48"><path d="M6 42H42M10 42V20L24 8L38 20V42M20 42V30H28V42"/></svg><div><h3>تصميم</h3><p>مساحات تناسب حياتك اليوم وبعد سنين</p></div></div>
+</div>
+</section>
+
+<section class="scene s4">
+<h2 class="rise" style="--d:.1s">مشاريعنا</h2>
+<div class="pans">
+<div class="pn p1" style="--d:.4s"><h3>سكني</h3><p>بيوت تُبنى للعيش</p></div>
+<div class="pn p2" style="--d:.9s"><h3>تجاري</h3><p>مساحات تخدم أعمالك</p></div>
+<div class="pn p3" style="--d:1.4s"><h3>استثماري</h3><p>عوائد مبنية على أساس متين</p></div>
+</div>
+</section>
+
+<section class="scene s5">
+<div class="dw"><svg class="dsvg" viewBox="0 0 200 180" style="--w:170px;--t:.5"></svg></div>
+<h1 class="logo rise" style="--d:.9s">ماسة</h1>
+<p class="sub rise" style="--d:1.2s">للتطوير العقاري</p>
+<p class="tag rise" style="--d:1.6s">بيتك الأول، واستثمارك الأذكى</p>
+<button type="button" class="cta rise" id="cta" style="--d:2.1s">تواصل معنا</button>
+</section>
+
+<div class="ctl"><button id="pp" type="button">إيقاف</button><button id="rp" type="button">إعادة</button></div>
+</div>
+
+<nav><a href="#about">من نحن</a><a href="#complex">المجمع</a><a href="#contact">تواصل معنا</a></nav>
+<main>
+<section class="sec" id="about"><h2>من نحن</h2><p>ماسة للتطوير العقاري، نهتم بأن يكون السكن مريحاً وجميلاً ومبنياً على أساس متين.</p></section>
+<section class="sec" id="complex"><h2>مجمع ماسة السكني</h2>
+<div class="cards">
+<div class="card"><div><h3>جودة</h3><p>في كل تفصيل، من المواد إلى التنفيذ</p></div></div>
+<div class="card"><div><h3>التزام</h3><p>تسليم في الوقت الذي وعدنا به</p></div></div>
+<div class="card"><div><h3>تصميم</h3><p>مساحات تناسب حياتك اليوم وبعد سنين</p></div></div>
+</div></section>
+<section class="sec" id="contact"><h2>تواصل معنا</h2>
+<div class="cards">
+<div class="card"><div><h3>الهاتف / واتساب</h3><p><a href="tel:+9647762268245" dir="ltr" style="color:var(--pl)">07762268245</a><br><a href="https://wa.me/9647762268245" target="_blank" rel="noopener" style="color:var(--cy)">راسلنا على واتساب</a></p></div></div>
+<div class="card"><div><h3>العنوان</h3><p>بغداد، المنصور، الداوودي</p></div></div>
+</div><a class="back" href="#about">الرجوع للموقع</a></section>
+</main>
+<footer>© ماسة للتطوير العقاري</footer>
+
+<script type="text/plain" id="dtpl">
+<polygon points="60,20 140,20 120,70 80,70" fill="url(#gA)" style="--x:0px;--y:-90px;--r:20deg;--d:.2s"/>
+<polygon points="60,20 80,70 20,70" fill="url(#gB)" style="--x:-90px;--y:-40px;--r:-40deg;--d:.35s"/>
+<polygon points="140,20 180,70 120,70" fill="url(#gC)" style="--x:90px;--y:-40px;--r:40deg;--d:.5s"/>
+<polygon points="20,70 80,70 100,170" fill="url(#gD)" style="--x:-100px;--y:60px;--r:-30deg;--d:.65s"/>
+<polygon points="80,70 120,70 100,170" fill="url(#gE)" style="--x:0px;--y:110px;--r:15deg;--d:.8s"/>
+<polygon points="120,70 180,70 100,170" fill="url(#gF)" style="--x:100px;--y:60px;--r:30deg;--d:.95s"/>
+<g clip-path="url(#dc)"><rect class="sh" x="0" y="0" width="45" height="180" fill="url(#gSh)" transform="skewX(-20)"/></g>
+</script>
+<script>
+(function(){
+var tpl=document.getElementById('dtpl').textContent;
+[].forEach.call(document.querySelectorAll('.dsvg'),function(s){s.innerHTML=tpl;});
+var scenes=[].slice.call(document.querySelectorAll('.scene'));
+var D=[9500,7000,6500,6500,7500];
+var barsEl=document.getElementById('bars'),stage=document.getElementById('stage');
+var fills=scenes.map(function(){var s=document.createElement('i'),b=document.createElement('b');s.appendChild(b);barsEl.appendChild(s);return b;});
+var cur=-1,el=0,last=0,paused=false,done=false;
+function show(n){
+  var old=cur;cur=n;el=0;done=false;
+  scenes.forEach(function(s,k){s.classList.remove('on','out');fills[k].style.width=k<n?'100%':'0';});
+  if(old>=0&&old!==n)scenes[old].classList.add('out');
+  void stage.offsetWidth;
+  scenes[n].classList.add('on');
+}
+function tick(ts){
+  if(!last)last=ts;
+  var dt=Math.min(ts-last,100);last=ts;
+  if(!paused&&!done){
+    el+=dt;
+    fills[cur].style.width=Math.min(100,el/D[cur]*100)+'%';
+    if(el>=D[cur]){if(cur<scenes.length-1)show(cur+1);else done=true;}
+  }
+  requestAnimationFrame(tick);
+}
+var pp=document.getElementById('pp');
+pp.onclick=function(){paused=!paused;stage.classList.toggle('paused',paused);pp.textContent=paused?'تشغيل':'إيقاف';};
+document.getElementById('rp').onclick=function(){paused=false;stage.classList.remove('paused');pp.textContent='إيقاف';show(0);};
+document.getElementById('cta').onclick=function(){location.hash='contact';};
+show(0);requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
