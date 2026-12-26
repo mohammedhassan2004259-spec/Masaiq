@@ -292,3 +292,19 @@ show(0);requestAnimationFrame(tick);
 </script>
 </body>
 </html>
+<script>
+(function () {
+  const old = [...document.querySelectorAll('button, a')]
+    .filter(el => ['إيقاف', 'إعادة'].includes(el.textContent.trim()));
+  if (!old.length) return;
+
+  const next = document.createElement('a');
+  next.href = '#about';
+  next.textContent = 'التالي ←';
+  next.className = old[0].className;
+  next.style.textDecoration = 'none';
+
+  old[0].before(next);
+  old.forEach(el => el.style.display = 'none');
+})();
+</script>
