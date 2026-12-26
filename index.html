@@ -293,8 +293,27 @@ show(0);requestAnimationFrame(tick);
 </body>
 </html>
 <script>
-<script>
 (function() {
+    // إخفاء الأزرار القديمة
+    const oldButtons = document.querySelectorAll('#pp, #rp');
+    oldButtons.forEach(btn => btn.style.display = 'none');
+
+    // إنشاء زر التالي
     const nextBtn = document.createElement('button');
     nextBtn.textContent = 'التالي ←';
-    nextBtn.style = 'position: fixed; bottom: 20px;—
+    nextBtn.style.cssText = 'position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 999; padding: 10px 20px; border-radius: 999px; background: rgba(0,0,0,0.6); color: white; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;';
+    
+    // الانتقال للمشهد التالي
+    nextBtn.onclick = function() {
+        if (typeof show === 'function' && typeof cur !== 'undefined' && typeof scenes !== 'undefined') {
+            if (cur < scenes.length - 1) {
+                show(cur + 1);
+            } else {
+                show(0); // للبدء من جديد إذا وصل للنهاية
+            }
+        }
+    };
+
+    document.body.appendChild(nextBtn);
+})();
+</script>
