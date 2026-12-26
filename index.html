@@ -1,3 +1,6 @@
+تدلل، هذا الكود كامل ومعدّل. اضغط **نسخ** (Copy) بزاوية المربع، وبـ GitHub امسح كل القديم والصق هذا، وبعدين **Commit changes**.
+
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -150,7 +153,6 @@ footer{text-align:center;padding:24px;color:var(--mu);border-top:1px solid rgba(
 .ctl{position:absolute;bottom:20px;inset-inline:0;display:flex;justify-content:center;gap:12px;z-index:9}
 button{font:inherit;font-weight:600;color:var(--pl);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:24px;padding:8px 24px;font-size:16px;cursor:pointer}
 button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-.paused *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -228,7 +230,7 @@ button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 <button type="button" class="cta rise" id="cta" style="--d:2.1s">تواصل معنا</button>
 </section>
 
-<div class="ctl"><button id="pp" type="button">إيقاف</button><button id="rp" type="button">إعادة</button></div>
+<div class="ctl"><button id="nx" type="button">التالي ←</button></div>
 </div>
 
 <nav><a href="#about">من نحن</a><a href="#complex">المجمع</a><a href="#contact">تواصل معنا</a></nav>
@@ -265,7 +267,7 @@ var scenes=[].slice.call(document.querySelectorAll('.scene'));
 var D=[9500,7000,6500,6500,7500];
 var barsEl=document.getElementById('bars'),stage=document.getElementById('stage');
 var fills=scenes.map(function(){var s=document.createElement('i'),b=document.createElement('b');s.appendChild(b);barsEl.appendChild(s);return b;});
-var cur=-1,el=0,last=0,paused=false,done=false;
+var cur=-1,el=0,last=0,done=false;
 function show(n){
   var old=cur;cur=n;el=0;done=false;
   scenes.forEach(function(s,k){s.classList.remove('on','out');fills[k].style.width=k<n?'100%':'0';});
@@ -276,45 +278,18 @@ function show(n){
 function tick(ts){
   if(!last)last=ts;
   var dt=Math.min(ts-last,100);last=ts;
-  if(!paused&&!done){
+  if(!done){
     el+=dt;
     fills[cur].style.width=Math.min(100,el/D[cur]*100)+'%';
     if(el>=D[cur]){if(cur<scenes.length-1)show(cur+1);else done=true;}
   }
   requestAnimationFrame(tick);
 }
-var pp=document.getElementById('pp');
-pp.onclick=function(){paused=!paused;stage.classList.toggle('paused',paused);pp.textContent=paused?'تشغيل':'إيقاف';};
-document.getElementById('rp').onclick=function(){paused=false;stage.classList.remove('paused');pp.textContent='إيقاف';show(0);};
+document.getElementById('nx').onclick=function(){show((cur+1)%scenes.length);};
 document.getElementById('cta').onclick=function(){location.hash='contact';};
 show(0);requestAnimationFrame(tick);
 })();
 </script>
 </body>
-  <script>
-(function() {
-    // إخفاء الأزرار القديمة
-    const oldButtons = document.querySelectorAll('#pp, #rp');
-    oldButtons.forEach(btn => btn.style.display = 'none');
-
-    // إنشاء زر التالي
-    const nextBtn = document.createElement('button');
-    nextBtn.textContent = 'التالي ←';
-    nextBtn.style.cssText = 'position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 999; padding: 10px 20px; border-radius: 999px; background: rgba(0,0,0,0.6); color: white; border: 1px solid rgba(255,255,255,0.2); cursor: pointer;';
-    
-    // الانتقال للمشهد التالي
-    nextBtn.onclick = function() {
-        if (typeof show === 'function' && typeof cur !== 'undefined' && typeof scenes !== 'undefined') {
-            if (cur < scenes.length - 1) {
-                show(cur + 1);
-            } else {
-                show(0); // للبدء من جديد إذا وصل للنهاية
-            }
-        }
-    };
-
-    document.body.appendChild(nextBtn);
-})();
-</script>
-
 </html>
+```
